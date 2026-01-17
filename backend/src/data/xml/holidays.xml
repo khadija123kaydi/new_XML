@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<holidays>
+  <holiday>
+    <id>holiday_1768396798358</id>
+    <nom>aid adha</nom>
+    <description>aid adha</description>
+    <dateDebut>2026-02-05</dateDebut>
+    <dateFin>2026-02-07</dateFin>
+    <createdBy>admin</createdBy>
+    <createdAt>2026-01-14T13:19:58.358Z</createdAt>
+  </holiday>
+</holidays>

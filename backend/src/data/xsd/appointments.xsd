@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  
+  <!-- ============================================ -->
+  <!-- SCHÉMA XSD - RENDEZ-VOUS                     -->
+  <!-- ============================================ -->
+  <!-- 
+    Définit la structure et les règles de validation
+    pour les données de rendez-vous médicaux
+  -->
+  
+  <!-- ==================== Élément Racine ==================== -->
+  <xs:element name="appointments">
+    <xs:annotation>
+      <xs:documentation>
+        Liste de tous les rendez-vous médicaux
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="appointment" type="AppointmentType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Contrainte d'unicité sur l'ID -->
+    <xs:key name="appointmentIdKey">
+      <xs:selector xpath="appointment"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+  </xs:element>
+  
+  <!-- ==================== Type Rendez-vous ==================== -->
+  <xs:complexType name="AppointmentType">
+    <xs:annotation>
+      <xs:documentation>
+        Structure d'un rendez-vous médical avec tous ses attributs
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <!-- Patient (référence vers un utilisateur) -->
+      <xs:element name="patientId" type="xs:IDREF">
+        <xs:annotation>
+          <xs:documentation>
+            Référence vers l'ID du patient
+            Doit correspondre à un utilisateur existant avec role="patient"
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Médecin (référence vers un utilisateur) -->
+      <xs:element name="medecinId" type="xs:IDREF">
+        <xs:annotation>
+          <xs:documentation>
+            Référence vers l'ID du médecin
+            Doit correspondre à un utilisateur existant avec role="medecin"
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Secrétaire (référence vers un utilisateur) -->
+      <xs:element name="secretaireId" type="xs:IDREF">
+        <xs:annotation>
+          <xs:documentation>
+            Référence vers l'ID de la secrétaire qui a créé/géré le rendez-vous
+            Doit correspondre à un utilisateur existant avec role="secretaire"
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Date et heure du rendez-vous -->
+      <xs:element name="date" type="xs:date">
+        <xs:annotation>
+          <xs:documentation>
+            Date du rendez-vous
+            Format: YYYY-MM-DD
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="heure" type="HeureType">
+        <xs:annotation>
+          <xs:documentation>
+            Heure du rendez-vous
+            Format: HH:MM
+            Doit être pendant les horaires d'ouverture (08:00 - 18:00)
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Durée du rendez-vous -->
+      <xs:element name="duree" type="DureeType">
+        <xs:annotation>
+          <xs:documentation>
+            Durée du rendez-vous en minutes
+            Minimum: 15 minutes
+            Maximum: 180 minutes (3 heures)
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Statut du rendez-vous -->
+      <xs:element name="status" type="StatusType" default="en_attente">
+        <xs:annotation>
+          <xs:documentation>
+            Statut actuel du rendez-vous
+            Par défaut: en_attente
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Motif de consultation (optionnel) -->
+      <xs:element name="motif" type="MotifType" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Motif ou raison de la consultation
+            Maximum 500 caractères
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Notes (optionnel) -->
+      <xs:element name="notes" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Notes supplémentaires sur le rendez-vous
+            Peut être utilisé par le médecin ou la secrétaire
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Date de création -->
+      <xs:element name="dateCreation" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation>
+            Date et heure de création du rendez-vous
+            Format: YYYY-MM-DDTHH:MM:SS
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Date de modification (optionnel) -->
+      <xs:element name="dateModification" type="xs:dateTime" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Date et heure de la dernière modification
+            Format: YYYY-MM-DDTHH:MM:SS
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    
+    <!-- Attribut ID (clé primaire) -->
+    <xs:attribute name="id" type="xs:ID" use="required">
+      <xs:annotation>
+        <xs:documentation>
+          Identifiant unique du rendez-vous
+          Clé primaire, doit être unique dans tout le document
+        </xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  
+  <!-- ==================== Types Simples Personnalisés ==================== -->
+  
+  <!-- Type pour l'heure -->
+  <xs:simpleType name="HeureType">
+    <xs:annotation>
+      <xs:documentation>
+        Format heure valide HH:MM
+        Horaires d'ouverture: 08:00 - 18:00
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(0[8-9]|1[0-7]):[0-5][0-9]"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type pour la durée -->
+  <xs:simpleType name="DureeType">
+    <xs:annotation>
+      <xs:documentation>
+        Durée du rendez-vous en minutes
+        Minimum: 15 minutes
+        Maximum: 180 minutes (3 heures)
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="15"/>
+      <xs:maxInclusive value="180"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type énuméré pour le statut -->
+  <xs:simpleType name="StatusType">
+    <xs:annotation>
+      <xs:documentation>
+        Statut possible d'un rendez-vous
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="confirme">
+        <xs:annotation>
+          <xs:documentation>Rendez-vous confirmé par le médecin</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="en_attente">
+        <xs:annotation>
+          <xs:documentation>En attente de validation par le médecin</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="annule">
+        <xs:annotation>
+          <xs:documentation>Rendez-vous annulé</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="termine">
+        <xs:annotation>
+          <xs:documentation>Rendez-vous terminé (consultation effectuée)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type pour le motif -->
+  <xs:simpleType name="MotifType">
+    <xs:annotation>
+      <xs:documentation>
+        Motif de consultation
+        Maximum 500 caractères
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="500"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+</xs:schema>

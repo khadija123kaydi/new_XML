@@ -1,0 +1,614 @@
+[
+  {
+    "id": "notif_1768271418365_25x62do8f",
+    "userId": "user_003",
+    "message": "[SYSTÈME] Événement: APPOINTMENT_CREATED\nRDV ID: rdv-1768271418302-391\nPatient: user_007\nMédecin: user_002\nDate: 2026-02-02 à 11:30\nStatut: en_attente",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-13T02:30:18.365Z",
+    "metadata": {}
+  },
+  {
+    "id": "notif_1768307877242_a7i6wjqs6",
+    "userId": "user_003",
+    "message": "[SYSTÈME] Événement: APPOINTMENT_MODIFIED\nRDV ID: rdv-1768271418302-391\nPatient: user_007\nMédecin: user_002\nDate: 2026-02-02 à 11:30\nStatut: confirme",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-13T12:37:57.242Z",
+    "metadata": {}
+  },
+  {
+    "id": "notif_1768397980753_3wv0p7cpu",
+    "userId": "user_002",
+    "message": "Le patient Rachida koraa a créé un nouveau rendez-vous\nDate: 2026-01-16 à 08:30\nMotif: Urgence dentaire",
+    "type": "appointment_created",
+    "read": true,
+    "timestamp": "2026-01-14T13:39:40.753Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768398053415_2tam5nu6p",
+    "userId": "user_002",
+    "message": "Le patient Rachida koraa a modifié son rendez-vous\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T13:40:53.415Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768398053443_maxyecbkm",
+    "userId": "user_003",
+    "message": "Le patient Rachida koraa a modifié son rendez-vous\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-14T13:40:53.443Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768398053582_ue92e8fvn",
+    "userId": "user_003",
+    "message": "Le docteur Dr. Rachid Alami a confirmé un rendez-vous\nPatient: Rachida koraa\nDate: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-14T13:40:53.582Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_CONFIRMED"
+    },
+    "actor": {
+      "nom": "Alami",
+      "prenom": "Rachid",
+      "avatar": "/uploads/avatars/user_002-1768270611155.png",
+      "role": "medecin"
+    }
+  },
+  {
+    "id": "notif_1768398768558_t53jw7kpi",
+    "userId": "user_003",
+    "message": "Le patient Salma Kaydi a créé un nouveau rendez-vous\nMédecin: Dr. Rachid Alami\nDate: 2026-01-16 à 09:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-14T13:52:48.558Z",
+    "metadata": {
+      "appointmentId": "rdv-1768398768504-298",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "Kaydi",
+      "prenom": "Salma",
+      "avatar": null,
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768398883486_a5g3x1lv5",
+    "userId": "user_003",
+    "message": "Le patient Salma Kaydi a modifié son rendez-vous\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 09:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-14T13:54:43.486Z",
+    "metadata": {
+      "appointmentId": "rdv-1768398768504-298",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Kaydi",
+      "prenom": "Salma",
+      "avatar": null,
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768398883616_c2j57ei7u",
+    "userId": "user_005",
+    "message": "La secrétaire Fatima Chaoui a confirmé votre rendez-vous ✅\nDate: 2026-01-16 à 09:30\nMotif: Contrôle post-opératoire\nMerci de vous présenter 10 minutes avant l'heure.",
+    "type": "appointment_confirmed",
+    "read": false,
+    "timestamp": "2026-01-14T13:54:43.616Z",
+    "metadata": {
+      "appointmentId": "rdv-1768398768504-298",
+      "event": "APPOINTMENT_CONFIRMED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768398883623_k18sktqye",
+    "userId": "user_003",
+    "message": "Le docteur Dr. Rachid Alami a confirmé un rendez-vous\nPatient: Salma Kaydi\nDate: 2026-01-16 à 09:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-14T13:54:43.623Z",
+    "metadata": {
+      "appointmentId": "rdv-1768398768504-298",
+      "event": "APPOINTMENT_CONFIRMED"
+    },
+    "actor": {
+      "nom": "Alami",
+      "prenom": "Rachid",
+      "avatar": "/uploads/avatars/user_002-1768270611155.png",
+      "role": "medecin"
+    }
+  },
+  {
+    "id": "notif_1768399561118_v7gmrishz",
+    "userId": "user_002",
+    "message": "Rachida koraa a créé un nouveau rendez-vous\nDate: 2026-01-20 à 14:30\nMotif: Orthodontie",
+    "type": "appointment_created",
+    "read": true,
+    "timestamp": "2026-01-14T14:06:01.118Z",
+    "metadata": {
+      "appointmentId": "rdv-1768399561056-325",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768399676436_34rcsv663",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-01-20 à 14:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T14:07:56.436Z",
+    "metadata": {
+      "appointmentId": "rdv-1768399561056-325",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768399676553_eicpspm45",
+    "userId": "user_007",
+    "message": "Fatima Chaoui (Secrétaire) a confirmé votre rendez-vous\nDate: 2026-01-20 à 14:30\nMotif: Orthodontie\nMerci de vous présenter 10 minutes avant l'heure.",
+    "type": "appointment_confirmed",
+    "read": true,
+    "timestamp": "2026-01-14T14:07:56.553Z",
+    "metadata": {
+      "appointmentId": "rdv-1768399561056-325",
+      "event": "APPOINTMENT_CONFIRMED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768405242858_mst70n0s2",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-01-19 à 15:00",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T15:40:42.858Z",
+    "metadata": {
+      "appointmentId": "rdv-1768346390749-555",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768405244098_2ee3od6xy",
+    "userId": "user_005",
+    "message": "Fatima Chaoui (Secrétaire) a confirmé votre rendez-vous\nDate: 2026-01-19 à 15:00\nMotif: Consultation générale\nMerci de vous présenter 10 minutes avant l'heure.",
+    "type": "appointment_confirmed",
+    "read": false,
+    "timestamp": "2026-01-14T15:40:44.098Z",
+    "metadata": {
+      "appointmentId": "rdv-1768346390749-555",
+      "event": "APPOINTMENT_CONFIRMED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768405244856_x3p42tb8k",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-01-19 à 15:00",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T15:40:44.856Z",
+    "metadata": {
+      "appointmentId": "rdv-1768346390749-555",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768405281076_dglwhu1ed",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-03-01 à 14:00",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T15:41:21.076Z",
+    "metadata": {
+      "appointmentId": "rdv-1768393821079-504",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768412334386_5wzznxnyo",
+    "userId": "user_002",
+    "message": "Rachida koraa a modifié un rendez-vous\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-14T17:38:54.386Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768412334450_jbt6zvb5m",
+    "userId": "user_003",
+    "message": "Rachida koraa a modifié un rendez-vous\nPatient: Rachida koraa\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-14T17:38:54.450Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768490593759_5tvp5uxjg",
+    "userId": "user_002",
+    "message": "Rachida koraa a modifié un rendez-vous\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T15:23:13.759Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768490593816_h2t7lgh4b",
+    "userId": "user_003",
+    "message": "Rachida koraa a modifié un rendez-vous\nPatient: Rachida koraa\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T15:23:13.816Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491836803_gjrsvx5s7",
+    "userId": "user_002",
+    "message": "Rachida koraa a modifié un rendez-vous\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T15:43:56.803Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491836832_a4f1c6klc",
+    "userId": "user_003",
+    "message": "Rachida koraa a modifié un rendez-vous\nPatient: Rachida koraa\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T15:43:56.832Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491845655_rom4rthfq",
+    "userId": "user_002",
+    "message": "Rachida koraa a modifié un rendez-vous\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T15:44:05.655Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491845680_guguol6y0",
+    "userId": "user_003",
+    "message": "Rachida koraa a modifié un rendez-vous\nPatient: Rachida koraa\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-16 à 08:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T15:44:05.680Z",
+    "metadata": {
+      "appointmentId": "rdv-1768397980693-478",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491869597_oeg0gz74h",
+    "userId": "user_002",
+    "message": "Rachida koraa a modifié un rendez-vous\nNouvelle date: 2026-01-21 à 15:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T15:44:29.597Z",
+    "metadata": {
+      "appointmentId": "rdv-1768399561056-325",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768491869638_50udxuj2x",
+    "userId": "user_003",
+    "message": "Rachida koraa a modifié un rendez-vous\nPatient: Rachida koraa\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-21 à 15:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T15:44:29.638Z",
+    "metadata": {
+      "appointmentId": "rdv-1768399561056-325",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "koraa",
+      "prenom": "Rachida",
+      "avatar": "/uploads/avatars/user_007-1768340703546.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768492686116_1ln5xh074",
+    "userId": "user_003",
+    "message": "farah driss a créé un nouveau rendez-vous\nMédecin: Dr. Rachid Alami\nDate: 2026-01-20 à 14:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T15:58:06.116Z",
+    "metadata": {
+      "appointmentId": "rdv-1768492686079-750",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "driss",
+      "prenom": "farah",
+      "avatar": null,
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768509721330_6gzfys89x",
+    "userId": "user_002",
+    "message": "Dr. Rachid Alami a modifié un rendez-vous\nNouvelle date: 2026-01-17 à 15:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T20:42:01.330Z",
+    "metadata": {
+      "appointmentId": "rdv_005",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Alami",
+      "prenom": "Rachid",
+      "avatar": "/uploads/avatars/user_002-1768270611155.png",
+      "role": "medecin"
+    }
+  },
+  {
+    "id": "notif_1768509721362_4i0yopeei",
+    "userId": "user_003",
+    "message": "Dr. Rachid Alami a modifié un rendez-vous\nPatient: Salma Kaydi\nMédecin: Dr. Rachid Alami\nNouvelle date: 2026-01-17 à 15:30",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-15T20:42:01.362Z",
+    "metadata": {
+      "appointmentId": "rdv_005",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Alami",
+      "prenom": "Rachid",
+      "avatar": "/uploads/avatars/user_002-1768270611155.png",
+      "role": "medecin"
+    }
+  },
+  {
+    "id": "notif_1768509897641_csusq2ims",
+    "userId": "user_002",
+    "message": "Salma Kaydi a créé un nouveau rendez-vous\nDate: 2026-03-03 à 11:30\nMotif: Implant dentaire",
+    "type": "appointment_created",
+    "read": true,
+    "timestamp": "2026-01-15T20:44:57.641Z",
+    "metadata": {
+      "appointmentId": "rdv-1768509897612-123",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "Kaydi",
+      "prenom": "Salma",
+      "avatar": "/uploads/avatars/user_005-1768509850817.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768509897645_t54iug8c9",
+    "userId": "user_003",
+    "message": "Salma Kaydi a créé un nouveau rendez-vous\nMédecin: Dr. Rachid Alami\nDate: 2026-03-03 à 11:30",
+    "type": "push",
+    "read": true,
+    "timestamp": "2026-01-15T20:44:57.645Z",
+    "metadata": {
+      "appointmentId": "rdv-1768509897612-123",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "Kaydi",
+      "prenom": "Salma",
+      "avatar": "/uploads/avatars/user_005-1768509850817.jpeg",
+      "role": "patient"
+    }
+  },
+  {
+    "id": "notif_1768510416416_pqyk6vw1w",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-03-03 à 11:30",
+    "type": "appointment_modified",
+    "read": true,
+    "timestamp": "2026-01-15T20:53:36.416Z",
+    "metadata": {
+      "appointmentId": "rdv-1768509897612-123",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768510587130_6jsvc52dh",
+    "userId": "user_002",
+    "message": "Fatima Chaoui (Secrétaire) a modifié un rendez-vous\nNouvelle date: 2026-02-02 à 11:30",
+    "type": "appointment_modified",
+    "read": false,
+    "timestamp": "2026-01-15T20:56:27.130Z",
+    "metadata": {
+      "appointmentId": "rdv-1768271418302-391",
+      "event": "APPOINTMENT_MODIFIED"
+    },
+    "actor": {
+      "nom": "Chaoui",
+      "prenom": "Fatima",
+      "avatar": "/uploads/avatars/user_003-1768343294880.jpeg",
+      "role": "secretaire"
+    }
+  },
+  {
+    "id": "notif_1768665896251_ypng8wx86",
+    "userId": "user_003",
+    "message": "farah kaydi a créé un nouveau rendez-vous\nMédecin: Dr. Rachid Alami\nDate: 2026-01-28 à 11:00",
+    "type": "push",
+    "read": false,
+    "timestamp": "2026-01-17T16:04:56.252Z",
+    "metadata": {
+      "appointmentId": "rdv-1768665895984-419",
+      "event": "APPOINTMENT_CREATED"
+    },
+    "actor": {
+      "nom": "kaydi",
+      "prenom": "farah",
+      "avatar": null,
+      "role": "patient"
+    }
+  }
+]

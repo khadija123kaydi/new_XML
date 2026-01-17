@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appointments>
+  <xmlns:xsi>http://www.w3.org/2001/XMLSchema-instance</xmlns:xsi>
+  <xsi:noNamespaceSchemaLocation>../xsd/appointments.xsd</xsi:noNamespaceSchemaLocation>
+  <appointment>
+    <id>rdv_001</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-13</date>
+    <heure>09:00</heure>
+    <duree>30</duree>
+    <status>termine</status>
+    <motif>Détartrage et nettoyage dentaire complet</motif>
+    <notes>Patient sensible. Utiliser anesthésie locale si nécessaire.</notes>
+    <dateCreation>2026-01-10T14:30:00</dateCreation>
+    <dateModification>2026-01-13T12:38:09.328Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv_002</id>
+    <patientId>user_005</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-14</date>
+    <heure>10:30</heure>
+    <duree>45</duree>
+    <status>annule</status>
+    <motif>Urgence dentaire - Rage de dent molaire supérieure</motif>
+    <notes>Douleur intense depuis 2 jours. Patient a annulé, à reprogrammer.</notes>
+    <dateCreation>2026-01-11T09:15:00</dateCreation>
+    <dateModification>2026-01-13T00:20:46.915Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv_003</id>
+    <patientId>user_006</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-15</date>
+    <heure>14:00</heure>
+    <duree>60</duree>
+    <status>annule</status>
+    <motif>Pose de couronne céramique sur prémolaire</motif>
+    <notes>Couronne commandée. Vérifier ajustement et occlusion.&#xD;
+[Système] Annulé automatiquement - Créneau dépassé sans validation</notes>
+    <dateCreation>2026-01-08T11:20:00</dateCreation>
+    <dateModification>2026-01-15T14:35:01.032Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv_005</id>
+    <patientId>user_005</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-17</date>
+    <heure>15:30</heure>
+    <duree>45</duree>
+    <status>annule</status>
+    <motif>Traitement de canal (dévitalisation) sur incisive</motif>
+    <notes>Prévoir 2 séances. Radiographie de contrôle nécessaire.</notes>
+    <dateCreation>2026-01-12T10:00:00</dateCreation>
+    <dateModification>2026-01-15T20:42:01.283Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv_007</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-21</date>
+    <heure>14:30</heure>
+    <duree>30</duree>
+    <status>confirme</status>
+    <motif>Pose d'appareil dentaire orthodontique</motif>
+    <notes>Brackets et fils préparés. Expliquer l'entretien au patient.</notes>
+    <dateCreation>2026-01-14T11:45:00</dateCreation>
+    <dateModification>2026-01-15T09:20:00</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv_010</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <secretaireId>user_003</secretaireId>
+    <date>2026-01-26</date>
+    <heure>16:00</heure>
+    <duree>30</duree>
+    <status>confirme</status>
+    <motif>Implant dentaire - Consultation et planification</motif>
+    <notes>Scanner 3D nécessaire. Évaluer qualité osseuse.</notes>
+    <dateCreation>2026-01-15T10:30:00</dateCreation>
+    <dateModification>2026-01-16T14:00:00</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768270432994-275</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-19</date>
+    <heure>14:00</heure>
+    <duree>60</duree>
+    <motif>Blanchiment dentaire</motif>
+    <notes>merci</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-13T02:13:52.994Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-13T23:03:25.550Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768271418302-391</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-02-02</date>
+    <heure>11:30</heure>
+    <duree>60</duree>
+    <motif>Blanchiment dentaire</motif>
+    <notes>seance</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-13T02:30:18.302Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-15T20:56:27.077Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768341061457-35</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-29</date>
+    <heure>17:30</heure>
+    <duree>30</duree>
+    <motif>Contrôle post-opératoire</motif>
+    <notes/>
+    <status>confirme</status>
+    <dateCreation>2026-01-13T21:51:01.457Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-13T23:21:42.558Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768344717992-398</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-19</date>
+    <heure>17:30</heure>
+    <duree>30</duree>
+    <motif>Blanchiment dentaire</motif>
+    <notes>!!</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-13T22:51:57.992Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-13T23:22:12.077Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768346390749-555</id>
+    <patientId>user_005</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-19</date>
+    <heure>15:00</heure>
+    <duree>30</duree>
+    <motif>Consultation générale</motif>
+    <notes>drisss</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-13T23:19:50.750Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-14T15:40:43.374Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768347475296-578</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-14</date>
+    <heure>08:00</heure>
+    <duree>30</duree>
+    <motif>Orthodontie</motif>
+    <notes>merci doc&#xD;
+[Système] Annulé automatiquement - Créneau dépassé sans validation</notes>
+    <status>annule</status>
+    <dateCreation>2026-01-13T23:37:55.296Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-14T11:57:47.798Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768348926953-857</id>
+    <patientId>user_004</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-14</date>
+    <heure>08:30</heure>
+    <duree>30</duree>
+    <motif>Blanchiment dentaire</motif>
+    <notes>khadija drissssssss</notes>
+    <status>annule</status>
+    <dateCreation>2026-01-14T00:02:06.954Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-14T00:02:29.249Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768393821079-504</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-03-01</date>
+    <heure>14:00</heure>
+    <duree>30</duree>
+    <motif>Implant dentaire</motif>
+    <notes>bonjour</notes>
+    <status>annule</status>
+    <dateCreation>2026-01-14T12:30:21.079Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-14T15:41:20.941Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768397980693-478</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-16</date>
+    <heure>08:30</heure>
+    <duree>30</duree>
+    <motif>Urgence dentaire</motif>
+    <notes>aicha
+[Système] Annulé automatiquement - Créneau dépassé sans validation</notes>
+    <status>annule</status>
+    <dateCreation>2026-01-14T13:39:40.693Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-17T16:01:36.185Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768398768504-298</id>
+    <patientId>user_005</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-16</date>
+    <heure>09:30</heure>
+    <duree>30</duree>
+    <motif>Contrôle post-opératoire</motif>
+    <notes>merci !
+[Système] Annulé automatiquement - Créneau dépassé sans validation</notes>
+    <status>annule</status>
+    <dateCreation>2026-01-14T13:52:48.504Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-17T16:01:36.185Z</dateModification>
+    <actorId>user_003</actorId>
+    <actorRole>secretaire</actorRole>
+  </appointment>
+  <appointment>
+    <id>rdv-1768399561056-325</id>
+    <patientId>user_007</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-21</date>
+    <heure>15:30</heure>
+    <duree>30</duree>
+    <motif>Orthodontie</motif>
+    <notes>merci docteur</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-14T14:06:01.057Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-15T15:44:29.547Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768492686079-750</id>
+    <patientId>user_010</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-20</date>
+    <heure>14:30</heure>
+    <duree>30</duree>
+    <motif>Orthodontie</motif>
+    <notes>driss</notes>
+    <status>en_attente</status>
+    <dateCreation>2026-01-15T15:58:06.079Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+  </appointment>
+  <appointment>
+    <id>rdv-1768509897612-123</id>
+    <patientId>user_005</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-03-03</date>
+    <heure>11:30</heure>
+    <duree>30</duree>
+    <motif>Implant dentaire</motif>
+    <notes>i need help please don't cancel it</notes>
+    <status>confirme</status>
+    <dateCreation>2026-01-15T20:44:57.612Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+    <dateModification>2026-01-15T20:53:36.367Z</dateModification>
+  </appointment>
+  <appointment>
+    <id>rdv-1768665895984-419</id>
+    <patientId>user_011</patientId>
+    <medecinId>user_002</medecinId>
+    <date>2026-01-28</date>
+    <heure>11:00</heure>
+    <duree>30</duree>
+    <motif>Orthodontie</motif>
+    <notes/>
+    <status>en_attente</status>
+    <dateCreation>2026-01-17T16:04:55.984Z</dateCreation>
+    <secretaireId>user_003</secretaireId>
+  </appointment>
+</appointments>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  
+  <!-- ============================================ -->
+  <!-- SCHÉMA XSD - UTILISATEURS                    -->
+  <!-- ============================================ -->
+  <!-- 
+    Définit la structure et les règles de validation
+    pour les données utilisateurs de l'application
+    médicale
+  -->
+  
+  <!-- ==================== Élément Racine ==================== -->
+  <xs:element name="users">
+    <xs:annotation>
+      <xs:documentation>
+        Liste de tous les utilisateurs de l'application
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="user" type="UserType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Contrainte d'unicité sur l'ID -->
+    <xs:key name="userIdKey">
+      <xs:selector xpath="user"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    
+    <!-- Contrainte d'unicité sur l'email -->
+    <xs:unique name="uniqueEmail">
+      <xs:selector xpath="user"/>
+      <xs:field xpath="email"/>
+    </xs:unique>
+  </xs:element>
+  
+  <!-- ==================== Type Utilisateur ==================== -->
+  <xs:complexType name="UserType">
+    <xs:annotation>
+      <xs:documentation>
+        Structure d'un utilisateur avec tous ses attributs
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <!-- Champs obligatoires pour tous les utilisateurs -->
+      <xs:element name="nom" type="NonEmptyString">
+        <xs:annotation>
+          <xs:documentation>Nom de famille de l'utilisateur</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="prenom" type="NonEmptyString">
+        <xs:annotation>
+          <xs:documentation>Prénom de l'utilisateur</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="email" type="EmailType">
+        <xs:annotation>
+          <xs:documentation>Adresse email unique de l'utilisateur</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="password" type="PasswordType">
+        <xs:annotation>
+          <xs:documentation>
+            Mot de passe haché (bcrypt) de l'utilisateur
+            Stocké sous forme de hash, jamais en clair
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="role" type="RoleType">
+        <xs:annotation>
+          <xs:documentation>Rôle de l'utilisateur dans le système</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="genre" type="GenreType">
+        <xs:annotation>
+          <xs:documentation>Genre de l'utilisateur</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Champs spécifiques pour médecin -->
+      <xs:element name="specialite" type="NonEmptyString" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Spécialité médicale (requis si role="medecin")
+            Exemples: Cardiologie, Pédiatrie, Dermatologie, etc.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Champs spécifiques pour patient -->
+      <xs:element name="dateNaissance" type="xs:date" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Date de naissance du patient (optionnel)
+            Format: YYYY-MM-DD
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="adresse" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Adresse complète du patient
+            Requis pour les patients, optionnel pour les autres rôles
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <!-- Champs optionnels communs -->
+      <xs:element name="telephone" type="PhoneType" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>Numéro de téléphone</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      <xs:element name="avatar" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>
+            Chemin vers l'image de profil de l'utilisateur
+            Format: /uploads/avatars/filename.ext
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      
+      
+      
+      
+    
+    <!-- Attribut ID (clé primaire) -->
+    <xs:attribute name="id" type="xs:ID" use="required">
+      <xs:annotation>
+        <xs:documentation>
+          Identifiant unique de l'utilisateur
+          Clé primaire, doit être unique dans tout le document
+        </xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  
+  <!-- ==================== Types Simples Personnalisés ==================== -->
+  
+  <!-- Type pour chaîne non vide -->
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type pour Email -->
+  <xs:simpleType name="EmailType">
+    <xs:annotation>
+      <xs:documentation>
+        Format email valide
+        Pattern: xxx@xxx.xxx
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+      <xs:minLength value="5"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type pour Mot de passe -->
+  <xs:simpleType name="PasswordType">
+    <xs:annotation>
+      <xs:documentation>
+        Mot de passe haché (bcrypt)
+        En base de données, stocké comme hash de 60 caractères
+        À la création, doit contenir au moins 8 caractères
+        et au moins un caractère spécial
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="8"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type énuméré pour Rôle -->
+  <xs:simpleType name="RoleType">
+    <xs:annotation>
+      <xs:documentation>
+        Rôles possibles dans le système
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="admin">
+        <xs:annotation>
+          <xs:documentation>Administrateur - Accès complet au système</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="medecin">
+        <xs:annotation>
+          <xs:documentation>Médecin - Gestion des rendez-vous et validation</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="secretaire">
+        <xs:annotation>
+          <xs:documentation>Secrétaire - Gestion administrative des rendez-vous</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="patient">
+        <xs:annotation>
+          <xs:documentation>Patient - Prise et gestion de ses rendez-vous</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type énuméré pour Genre -->
+  <xs:simpleType name="GenreType">
+    <xs:annotation>
+      <xs:documentation>
+        Genre de l'utilisateur
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="homme">
+        <xs:annotation>
+          <xs:documentation>Homme</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="femme">
+        <xs:annotation>
+          <xs:documentation>Femme</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Type pour Téléphone -->
+  <xs:simpleType name="PhoneType">
+    <xs:annotation>
+      <xs:documentation>
+        Numéro de téléphone français
+        Format: 0X XX XX XX XX ou +33 X XX XX XX XX
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(0|\+33)[1-9]([0-9]{2}){4}|0[1-9]( [0-9]{2}){4}"/>
+      <xs:minLength value="10"/>
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+</xs:schema>
